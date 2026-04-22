@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Hub — Relcu CRM</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,400,1,0&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --brand:#5957E8;--brand-h:#4240C9;--brand-l:#EEEEFF;--brand-m:rgba(89,87,232,.08);--brand-m2:rgba(89,87,232,.14);
+  --bg:#F5F4F2;--surface:#FFFFFF;--surface-r:#FAFAF9;--border:#E8E7E3;--border-s:#D0CFCB;
+  --t1:#18181A;--t2:#5C5B63;--t3:#9B9AA3;--t4:#C4C3CB;
+  --green:#1A9E6E;--green-bg:#EDFAF4;
+  --amber:#C97B0A;--amber-bg:#FFF6E6;
+  --red:#D03030;--red-bg:#FEF2F2;
+  --slate:#6B7280;--slate-bg:#F3F4F6;
+  --r-xs:4px;--r-sm:6px;--r:8px;--r-md:10px;--r-lg:14px;--r-xl:18px;
+  --sh-sm:0 1px 2px rgba(0,0,0,.05);
+  --sh:0 2px 8px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.04);
+  --sh-md:0 4px 16px rgba(0,0,0,.10),0 0 0 1px rgba(0,0,0,.04);
+  --sh-lg:0 12px 32px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.05);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --nav:60px;--fp:260px;--panel:376px;--hh:56px;
+}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'DM Sans',sans-serif;font-size:14px;background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased;}
+button,select,input{font-family:inherit;}
+.ms{font-family:'Material Symbols Rounded';font-size:18px;line-height:1;font-weight:normal;font-style:normal;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;user-select:none;}
+.ms.sm{font-size:16px;}
+.ms.xs{font-size:14px;}
+.ms.lg{font-size:22px;}
+
+/* ── LAYOUT ── */
+.app{display:flex;height:100vh;overflow:hidden;}
+
+/* ── SIDENAV ── */
+.snav{width:var(--nav);flex-shrink:0;background:#1A1929;display:flex;flex-direction:column;align-items:center;padding:14px 0 16px;gap:2px;z-index:20;}
+.sn-logo{width:34px;height:34px;background:var(--brand);border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;cursor:pointer;flex-shrink:0;}
+.sn-logo .ms{font-size:20px;color:#fff;}
+.sn-btn{width:40px;height:40px;border:none;background:transparent;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.32);transition:all .15s;position:relative;}
+.sn-btn:hover{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);}
+.sn-btn.on{background:rgba(255,255,255,.11);color:#fff;}
+.sn-btn .ms{font-size:20px;}
+.sn-div{width:18px;height:1px;background:rgba(255,255,255,.07);margin:5px 0;}
+.sn-sp{flex:1;}
+.sn-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#5957E8,#9B59E8);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;cursor:pointer;margin-top:4px;flex-shrink:0;}
+
+/* ── FOLDER PANEL ── */
+.fp{width:var(--fp);flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;}
+.fp-head{height:var(--hh);padding:0 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.fp-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--t3);flex:1;}
+.ib{width:28px;height:28px;border:none;background:transparent;cursor:pointer;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;color:var(--t3);transition:all .15s;flex-shrink:0;}
+.ib:hover{background:var(--bg);color:var(--t1);}
+.ib .ms{font-size:18px;}
+
+.fp-scroll{flex:1;overflow-y:auto;padding:6px 8px 20px;}
+.fp-scroll::-webkit-scrollbar{width:0;}
+
+/* Smart folders */
+.smart-group{margin-bottom:4px;}
+.smart-item{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:var(--r-sm);cursor:pointer;user-select:none;height:30px;transition:background .1s;}
+.smart-item:hover{background:var(--bg);}
+.smart-item.on{background:var(--brand-m);}
+.smart-item.on .smart-name{color:var(--brand);font-weight:500;}
+.smart-item.on .smart-dot{background:var(--brand);}
+.smart-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;border:1.5px solid var(--border-s);}
+.smart-ic{font-size:14px;flex-shrink:0;}
+.smart-name{flex:1;font-size:13px;color:var(--t2);}
+.smart-cnt{font-size:11px;color:var(--t3);}
+
+/* Section divider */
+.fp-div{height:1px;background:var(--border);margin:6px 4px 8px;}
+.fp-section-label{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 8px 4px;
+  font-size:10.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.7px;
+  color:var(--t3);cursor:pointer;border-radius:var(--r-sm);
+  transition:background .1s;user-select:none;
+}
+.fp-section-label:hover{background:var(--bg);}
+.fp-section-label .ms{font-size:14px;color:var(--t4);}
+.fp-section-label .sec-chev{font-size:14px;color:var(--t3);transition:transform .18s;margin-left:auto;}
+.fp-section-label.collapsed .sec-chev{transform:rotate(-90deg);}
+.fp-section-body{overflow:hidden;}
+
+/* Folder items */
+.fi{display:flex;align-items:center;padding:5px 8px;border-radius:var(--r-sm);cursor:pointer;user-select:none;height:31px;transition:background .1s;position:relative;}
+.fi:hover{background:var(--bg);}
+.fi:hover .fi-more{opacity:1;}
+.fi.on{background:var(--brand-m);}
+.fi.on .fi-name{color:var(--brand);font-weight:500;}
+.fi-chev{width:14px;height:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--t3);transition:transform .17s;margin-right:2px;}
+.fi-chev .ms{font-size:14px;}
+.fi-chev.open{transform:rotate(90deg);}
+.fi-chev.leaf{opacity:0;pointer-events:none;}
+.fi-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;margin-right:7px;}
+.fi-name{flex:1;font-size:13px;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fi-cnt{font-size:11px;color:var(--t3);margin-right:4px;}
+.fi-more{width:22px;height:22px;border:none;background:transparent;cursor:pointer;border-radius:4px;opacity:0;display:flex;align-items:center;justify-content:center;color:var(--t3);transition:all .12s;flex-shrink:0;}
+.fi-more:hover{background:var(--border-s);color:var(--t1);}
+.fi-more .ms{font-size:16px;}
+.fi-children{display:none;}
+.fi-children.open{display:block;}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+
+/* ── TOPBAR ── */
+.topbar{height:var(--hh);flex-shrink:0;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:16px;}
+.bc{display:flex;align-items:center;gap:3px;flex:1;min-width:0;overflow:hidden;}
+.bc-item{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--t3);cursor:pointer;transition:color .12s;white-space:nowrap;padding:3px 5px;border-radius:var(--r-sm);}
+.bc-item:hover{color:var(--brand);background:var(--brand-m);}
+.bc-item.cur{color:var(--t1);font-weight:500;cursor:default;}
+.bc-item.cur:hover{background:transparent;color:var(--t1);}
+.bc-sep{color:var(--t4);font-size:13px;flex-shrink:0;}
+.bc-item .ms{font-size:15px;}
+.topbar-r{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+
+/* ── BUTTONS ── */
+.btn-p{height:34px;padding:0 15px;background:var(--brand);color:#fff;border:none;border-radius:var(--r);font-family:inherit;font-size:13.5px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .15s;white-space:nowrap;}
+.btn-p:hover{background:var(--brand-h);box-shadow:0 2px 8px rgba(89,87,232,.28);}
+.btn-p:active{transform:scale(.98);}
+.btn-p .ms,.btn-s .ms,.btn-d .ms{font-size:18px;}
+.btn-s{height:34px;padding:0 13px;background:var(--surface);color:var(--t1);border:1px solid var(--border);border-radius:var(--r);font-family:inherit;font-size:13.5px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .15s;white-space:nowrap;}
+.btn-s:hover{background:var(--bg);border-color:var(--border-s);}
+.btn-d{height:34px;padding:0 10px;background:var(--surface);color:var(--red);border:1px solid var(--border);border-radius:var(--r);font-family:inherit;font-size:13.5px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .15s;}
+.btn-d:hover{background:var(--red-bg);border-color:var(--red);}
+
+/* ── FILTER BAR ── */
+.filter-bar{height:50px;flex-shrink:0;background:var(--surface-r);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:8px;overflow-x:auto;}
+.filter-bar::-webkit-scrollbar{display:none;}
+.chip{height:31px;padding:0 12px;border:1px solid var(--border);background:var(--surface);color:var(--t2);border-radius:999px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap;flex-shrink:0;}
+.chip:hover{border-color:var(--border-s);color:var(--t1);}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand);}
+.chip-ic{font-size:14px;}
+.chip-n{font-size:11px;font-weight:600;opacity:.72;background:rgba(0,0,0,.06);padding:2px 6px;border-radius:999px;}
+.chip.on .chip-n{background:rgba(255,255,255,.22);}
+
+/* ── CONTROLS BAR ── */
+.ctrl-bar{height:48px;flex-shrink:0;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:10px;}
+.srch{flex:1;max-width:340px;position:relative;display:flex;align-items:center;}
+.srch-ic{position:absolute;left:9px;color:var(--t3);pointer-events:none;display:flex;}
+.srch-ic .ms{font-size:17px;}
+.srch-inp{width:100%;height:32px;padding:0 30px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);font-family:inherit;font-size:13px;color:var(--t1);outline:none;transition:all .15s;}
+.srch-inp::placeholder{color:var(--t3);}
+.srch-inp:focus{background:var(--surface);border-color:var(--brand);box-shadow:0 0 0 3px rgba(89,87,232,.1);}
+.srch-clr{position:absolute;right:7px;width:18px;height:18px;align-items:center;justify-content:center;cursor:pointer;color:var(--t3);display:none;}
+.srch-clr:hover{color:var(--t1);}
+.srch-clr.vis{display:flex;}
+.srch-clr .ms{font-size:16px;}
+.ctrl-sp{flex:1;}
+.cnt-lbl{font-size:12px;color:var(--t3);font-weight:500;white-space:nowrap;}
+.srt{height:32px;padding:0 9px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);font-family:inherit;font-size:12.5px;color:var(--t2);cursor:pointer;outline:none;transition:border-color .15s;}
+.srt:focus{border-color:var(--brand);}
+
+/* ── CONTENT ── */
+.cw{flex:1;display:flex;overflow:hidden;}
+.ta{flex:1;min-width:0;overflow-y:auto;overflow-x:hidden;}
+.ta::-webkit-scrollbar{width:5px;}
+.ta::-webkit-scrollbar-thumb{background:var(--border-s);border-radius:3px;}
+
+/* ── TABLE ── */
+.dt{width:100%;border-collapse:collapse;}
+.dt thead{position:sticky;top:0;z-index:5;background:var(--surface);}
+.dt thead tr{border-bottom:2px solid var(--border);}
+.dt th{padding:9px 14px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--t3);white-space:nowrap;cursor:pointer;transition:color .12s;user-select:none;}
+.dt th:hover{color:var(--t1);}
+.dt th.srt-on{color:var(--brand);}
+.dt th:first-child{padding-left:22px;}
+.dt th:last-child{text-align:right;padding-right:22px;}
+.dt tbody tr{border-bottom:1px solid var(--border);cursor:pointer;transition:background .1s;position:relative;}
+.dt tbody tr:hover{background:#FAFAF9;}
+.dt tbody tr.sel{background:var(--brand-m)!important;}
+.dt tbody tr.sel td:first-child::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand);border-radius:0 2px 2px 0;}
+.dt td{padding:10px 14px;font-size:13.5px;color:var(--t1);vertical-align:middle;}
+.dt td:first-child{padding-left:22px;}
+.dt td:last-child{padding-right:22px;}
+
+/* Cell components */
+.cn{display:flex;align-items:center;gap:10px;}
+.cth{width:34px;height:34px;border-radius:var(--r-sm);flex-shrink:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--bg);}
+.cth .ms{font-size:18px;color:var(--brand);}
+.cn-t{font-size:13.5px;font-weight:500;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px;}
+.cn-s{font-size:12px;color:var(--t3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px;}
+.sp{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:11.5px;font-weight:600;}
+.sp::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.sp-active{background:var(--green-bg);color:var(--green);}
+.sp-active::before{background:var(--green);}
+.sp-draft{background:var(--amber-bg);color:var(--amber);}
+.sp-draft::before{background:var(--amber);}
+.sp-archived{background:var(--slate-bg);color:var(--slate);}
+.sp-archived::before{background:var(--slate);}
+.tt{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:500;color:var(--t2);}
+.tt .ms{font-size:15px;color:var(--t3);}
+.cmeta{font-size:13px;color:var(--t2);}
+.cmeta.dim{color:var(--t3);}
+
+/* Row actions */
+.ra{display:flex;align-items:center;gap:2px;justify-content:flex-end;opacity:0;transition:opacity .12s;}
+.dt tbody tr:hover .ra,.dt tbody tr.sel .ra{opacity:1;}
+.aib{width:28px;height:28px;border:none;background:transparent;cursor:pointer;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;color:var(--t3);transition:all .12s;}
+.aib:hover{background:var(--bg);color:var(--t1);}
+.aib.on{background:var(--brand-m);color:var(--brand);}
+.aib .ms{font-size:18px;}
+
+/* ── EMPTY ── */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:300px;gap:10px;text-align:center;padding:24px;}
+.empty-ic{width:52px;height:52px;border-radius:14px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:4px;}
+.empty-ic .ms{font-size:26px;color:var(--t3);}
+.empty-t{font-size:15px;font-weight:600;color:var(--t1);}
+.empty-s{font-size:13px;color:var(--t3);max-width:240px;line-height:1.5;}
+
+/* ── DETAIL PANEL ── */
+.dp{width:0;flex-shrink:0;background:var(--surface);display:flex;flex-direction:column;overflow:hidden;border-left:1px solid var(--border);transition:width .3s var(--ease);box-shadow:-4px 0 20px rgba(0,0,0,.05);}
+.dp.open{width:var(--panel);}
+.dp-head{height:var(--hh);flex-shrink:0;padding:0 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.dp-name{font-size:13.5px;font-weight:600;color:var(--t1);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dp-scroll{flex:1;overflow-y:auto;}
+.dp-scroll::-webkit-scrollbar{width:0;}
+.dp-preview{height:150px;background:linear-gradient(135deg,#EEEEFF,#F5EEFF);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--border);flex-shrink:0;position:relative;}
+.dp-preview .ms{font-size:60px;color:var(--brand);opacity:.85;}
+.dp-preview-badge{position:absolute;bottom:10px;right:10px;padding:4px 10px;background:rgba(255,255,255,.9);border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid var(--border);color:var(--t2);backdrop-filter:blur(8px);}
+.dp-sec{padding:16px 18px;border-bottom:1px solid var(--border);}
+.dp-sec:last-child{border-bottom:none;}
+.dp-sec-t{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.65px;color:var(--t3);margin-bottom:12px;}
+.dp-f{margin-bottom:11px;}
+.dp-f:last-child{margin-bottom:0;}
+.dp-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--t3);margin-bottom:4px;}
+.dp-val{font-size:13.5px;color:var(--t1);line-height:1.5;}
+.dp-val.ed{padding:6px 8px;border:1px solid transparent;border-radius:var(--r-sm);cursor:text;transition:all .12s;margin:-6px -8px;display:block;}
+.dp-val.ed:hover{background:var(--bg);border-color:var(--border);}
+.dp-val.ed:focus{outline:none;background:var(--surface);border-color:var(--brand);box-shadow:0 0 0 3px rgba(89,87,232,.1);}
+.dp-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.dp-stat{background:var(--bg);border-radius:var(--r);padding:11px 12px;border:1px solid var(--border);}
+.dp-stat-n{font-size:20px;font-weight:600;color:var(--t1);line-height:1;}
+.dp-stat-l{font-size:11px;color:var(--t3);margin-top:3px;}
+.dp-foot{padding:14px 16px;border-top:1px solid var(--border);display:flex;gap:7px;flex-shrink:0;}
+.dp-foot .btn-p,.dp-foot .btn-s{flex:1;justify-content:center;}
+
+/* ── MODALS ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(15,14,20,.52);backdrop-filter:blur(3px);z-index:100;align-items:center;justify-content:center;}
+.overlay.show{display:flex;animation:fdi .17s ease;}
+@keyframes fdi{from{opacity:0}to{opacity:1}}
+.modal{background:var(--surface);border-radius:var(--r-xl);box-shadow:var(--sh-lg);width:460px;max-width:92vw;animation:mi .22s var(--ease);overflow:hidden;}
+@keyframes mi{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.modal-hd{padding:22px 24px 0;display:flex;align-items:flex-start;gap:12px;}
+.modal-ic{width:40px;height:40px;border-radius:10px;background:var(--brand-l);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.modal-ic .ms{font-size:22px;color:var(--brand);}
+.modal-t{font-size:16.5px;font-weight:600;color:var(--t1);margin-bottom:3px;}
+.modal-s{font-size:13px;color:var(--t2);line-height:1.5;}
+.modal-bd{padding:18px 24px;}
+.ff{margin-bottom:14px;}
+.ff:last-child{margin-bottom:0;}
+.fl{display:block;font-size:12.5px;font-weight:600;color:var(--t1);margin-bottom:5px;}
+.fi-inp{width:100%;height:37px;padding:0 11px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);font-family:inherit;font-size:13.5px;color:var(--t1);outline:none;transition:all .15s;}
+.fi-inp:focus{background:var(--surface);border-color:var(--brand);box-shadow:0 0 0 3px rgba(89,87,232,.1);}
+.fi-inp::placeholder{color:var(--t3);}
+.color-row{display:flex;gap:7px;flex-wrap:wrap;padding:3px 0;}
+.csw{width:26px;height:26px;border-radius:7px;cursor:pointer;border:2px solid transparent;transition:all .14s;flex-shrink:0;}
+.csw:hover{transform:scale(1.1);}
+.csw.picked{border-color:var(--t1);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--t1);}
+.cb-row{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--bg);border-radius:var(--r);cursor:pointer;border:1px solid var(--border);}
+.cb-row input{width:15px;height:15px;accent-color:var(--brand);cursor:pointer;flex-shrink:0;margin-top:2px;}
+.cb-t{font-size:13.5px;font-weight:500;color:var(--t1);}
+.cb-s{font-size:12px;color:var(--t3);margin-top:1px;}
+.modal-ft{padding:0 24px 20px;display:flex;justify-content:flex-end;gap:8px;}
+
+/* Upload zone */
+.upload-zone{border:2px dashed var(--border);border-radius:var(--r-md);padding:26px;text-align:center;cursor:pointer;transition:all .15s;}
+.upload-zone:hover{border-color:var(--brand);background:var(--brand-m);}
+.upload-zone .ms{font-size:30px;color:var(--t3);margin-bottom:6px;}
+.upload-zone-t{font-size:13.5px;font-weight:500;color:var(--t1);margin-bottom:3px;}
+.upload-zone-s{font-size:12px;color:var(--t3);}
+
+/* ── CONTEXT MENU ── */
+.ctx{position:fixed;z-index:300;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh-lg);padding:5px;min-width:178px;display:none;animation:ci .13s var(--ease);}
+@keyframes ci{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:none}}
+.ctx.show{display:block;}
+.ctx-it{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:var(--r-sm);cursor:pointer;font-size:13px;color:var(--t1);transition:background .1s;border:none;background:transparent;width:100%;text-align:left;font-family:inherit;}
+.ctx-it:hover{background:var(--bg);}
+.ctx-it.dng{color:var(--red);}
+.ctx-it.dng:hover{background:var(--red-bg);}
+.ctx-it .ms{font-size:17px;color:var(--t3);}
+.ctx-it.dng .ms{color:var(--red);}
+.ctx-div{height:1px;background:var(--border);margin:4px -5px;pointer-events:none;}
+
+/* ── TOAST ── */
+.ts-stack{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:6px;z-index:400;pointer-events:none;}
+.toast{display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:var(--r-md);box-shadow:var(--sh-lg);font-size:13px;font-weight:500;pointer-events:all;animation:tsi .27s var(--ease);max-width:300px;}
+@keyframes tsi{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+.toast.out{animation:tso .2s ease forwards;}
+@keyframes tso{to{opacity:0;transform:translateX(20px)}}
+.toast-ic{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.toast-ic .ms{font-size:14px;color:#fff;}
+.toast.ok{background:#1A9E6E;color:#fff;}
+.toast.ok .toast-ic{background:rgba(255,255,255,.2);}
+.toast.err{background:var(--red);color:#fff;}
+.toast.err .toast-ic{background:rgba(255,255,255,.2);}
+.toast.nfo{background:var(--t1);color:#fff;}
+.toast.nfo .toast-ic{background:rgba(255,255,255,.12);}
+
+.mono{font-family:'DM Mono',monospace;font-size:12.5px;}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ── SIDENAV ── -->
+<nav class="snav">
+  <div class="sn-logo"><span class="ms">auto_stories</span></div>
+  <button class="sn-btn" title="Dashboard"><span class="ms">grid_view</span></button>
+  <button class="sn-btn" title="Contacts"><span class="ms">group</span></button>
+  <button class="sn-btn on" title="Content Hub"><span class="ms">description</span></button>
+  <button class="sn-btn" title="Campaigns"><span class="ms">campaign</span></button>
+  <button class="sn-btn" title="Tasks"><span class="ms">task_alt</span></button>
+  <div class="sn-div"></div>
+  <button class="sn-btn" title="Analytics"><span class="ms">bar_chart</span></button>
+  <button class="sn-btn" title="Settings"><span class="ms">settings</span></button>
+  <div class="sn-sp"></div>
+  <div class="sn-av" title="Mary Williams">MW</div>
+</nav>
+
+<!-- ── FOLDER PANEL ── -->
+<aside class="fp">
+  <div class="fp-head">
+    <span class="fp-title">Folders</span>
+    <button class="ib" onclick="openModal('cf',null,null)" title="New folder"><span class="ms">create_new_folder</span></button>
+  </div>
+  <div class="fp-scroll" id="fpScroll"></div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main class="main">
+  <div class="topbar">
+    <nav class="bc" id="bc"></nav>
+    <div class="topbar-r">
+      <button class="btn-s" id="newFolderBtn" onclick="openModal('cf',null,null)">
+        <span class="ms">create_new_folder</span>New Folder
+      </button>
+      <button class="btn-p" id="primBtn" onclick="primAction()">
+        <span class="ms" id="primIc">add</span>
+        <span id="primLbl">New Template</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="filter-bar" id="filterBar"></div>
+  <div class="ctrl-bar">
+    <div class="srch">
+      <span class="srch-ic"><span class="ms">search</span></span>
+      <input class="srch-inp" id="srchInp" type="text" placeholder="Search…" oninput="onSearch(this)">
+      <span class="srch-clr" id="srchClr" onclick="clrSearch()"><span class="ms">close</span></span>
+    </div>
+    <div class="ctrl-sp"></div>
+    <span class="cnt-lbl" id="cntLbl"></span>
+    <select class="srt" id="srtSel" onchange="V.sort=this.value;renderTable()">
+      <option value="name">Name A–Z</option>
+      <option value="name-d">Name Z–A</option>
+      <option value="recent">Recently updated</option>
+      <option value="usage">Most used</option>
+    </select>
+  </div>
+
+  <div class="cw">
+    <div class="ta" id="ta"></div>
+    <div class="dp" id="dp"></div>
+  </div>
+</main>
+</div>
+
+<!-- ── MODALS ── -->
+
+<!-- Create / Edit Folder -->
+<div class="overlay" id="m-cf" onclick="oClick(event,'cf')">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-ic"><span class="ms">create_new_folder</span></div>
+      <div><div class="modal-t" id="cf-title">Create folder</div><div class="modal-s" id="cf-sub">Organize your content with folders and subfolders.</div></div>
+    </div>
+    <div class="modal-bd">
+      <div class="ff"><label class="fl" for="cfn">Folder name</label><input class="fi-inp" id="cfn" placeholder="e.g. Spring Campaign 2025" onkeydown="if(event.key==='Enter')submitCF()"></div>
+      <div class="ff"><label class="fl">Color</label>
+        <div class="color-row" id="cgrid">
+          <div class="csw picked" data-c="#5957E8" style="background:#5957E8" onclick="pickC(this)"></div>
+          <div class="csw" data-c="#3B82F6" style="background:#3B82F6" onclick="pickC(this)"></div>
+          <div class="csw" data-c="#A855F7" style="background:#A855F7" onclick="pickC(this)"></div>
+          <div class="csw" data-c="#22C55E" style="background:#22C55E" onclick="pickC(this)"></div>
+          <div class="csw" data-c="#F97316" style="background:#F97316" onclick="pickC(this)"></div>
+          <div class="csw" data-c="#EF4444" style="background:#EF4444" onclick="pickC(this)"></div>
+          <div class="csw" data-c="#14B8A6" style="background:#14B8A6" onclick="pickC(this)"></div>
+          <div class="csw" data-c="#6B7280" style="background:#6B7280" onclick="pickC(this)"></div>
+        </div>
+      </div>
+      <div class="ff" id="cf-sync-wrap">
+        <label class="cb-row" for="cfSync">
+          <input type="checkbox" id="cfSync" checked>
+          <div><div class="cb-t">Mirror in other sections</div><div class="cb-s">Create the same folder in Assets and Starter Library</div></div>
+        </label>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-s" onclick="closeModal('cf')">Cancel</button>
+      <button class="btn-p" onclick="submitCF()"><span class="ms">add</span><span id="cf-btn-lbl">Create folder</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Use Template -->
+<div class="overlay" id="m-ut" onclick="oClick(event,'ut')">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-ic"><span class="ms">content_copy</span></div>
+      <div><div class="modal-t">Use this template</div><div class="modal-s">Save a copy to your My Templates library.</div></div>
+    </div>
+    <div class="modal-bd">
+      <div class="ff"><label class="fl" for="utFolder">Destination folder</label><select class="fi-inp" id="utFolder"></select></div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-s" onclick="closeModal('ut')">Cancel</button>
+      <button class="btn-p" onclick="confirmUT()"><span class="ms">check</span>Copy to my library</button>
+    </div>
+  </div>
+</div>
+
+<!-- Replace Asset -->
+<div class="overlay" id="m-ra" onclick="oClick(event,'ra')">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-ic"><span class="ms">sync</span></div>
+      <div><div class="modal-t" id="raT">Replace asset</div><div class="modal-s">All existing usages update automatically.</div></div>
+    </div>
+    <div class="modal-bd">
+      <div class="upload-zone" onclick="toast('File picker would open','nfo')">
+        <span class="ms" style="display:block;margin:0 auto 8px;width:fit-content">upload_file</span>
+        <div class="upload-zone-t">Click to upload, or drag & drop</div>
+        <div class="upload-zone-s">SVG, PNG, JPG, GIF, PDF up to 10 MB</div>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-s" onclick="closeModal('ra')">Cancel</button>
+      <button class="btn-p" onclick="confirmRA()"><span class="ms">sync</span>Replace file</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete confirm -->
+<div class="overlay" id="m-del" onclick="oClick(event,'del')">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-ic" style="background:var(--red-bg)"><span class="ms" style="color:var(--red)">delete</span></div>
+      <div><div class="modal-t">Move to trash?</div><div class="modal-s" id="del-s">This item will be moved to Trash.</div></div>
+    </div>
+    <div class="modal-ft" style="padding-top:20px">
+      <button class="btn-s" onclick="closeModal('del')">Cancel</button>
+      <button class="btn-p" style="background:var(--red)" onclick="confirmDel()"><span class="ms">delete</span>Move to trash</button>
+    </div>
+  </div>
+</div>
+
+<div class="ctx" id="ctx"></div>
+<div class="ts-stack" id="tss"></div>
+
+<script>
+/* ══════════════════════════════════════
+   DATA
+══════════════════════════════════════ */
+const SECTIONS=['t','s','a'];
+const SEC_LABEL={t:'My Templates',s:'Starter Library',a:'Assets'};
+const SEC_IC={t:'description',s:'auto_stories',a:'folder_open'};
+
+const D={
+  folders:{
+    'le':{n:'Lead Engagement',c:'#5957E8',sec:'t',parent:null,children:['lew','lef'],count:7},
+    'lew':{n:'Welcome Series',c:'#5957E8',sec:'t',parent:'le',children:[],count:3},
+    'lef':{n:'Follow-ups',c:'#5957E8',sec:'t',parent:'le',children:[],count:3},
+    'ref':{n:'Refinance',c:'#22C55E',sec:'t',parent:null,children:['rof','ret'],count:5},
+    'rof':{n:'Offers',c:'#22C55E',sec:'t',parent:'ref',children:[],count:2},
+    'ret':{n:'Retention',c:'#22C55E',sec:'t',parent:'ref',children:[],count:3},
+    'mp':{n:'Mortgage Purchase',c:'#A855F7',sec:'t',parent:null,children:['mpe','mps'],count:5},
+    'mpe':{n:'Email Campaigns',c:'#A855F7',sec:'t',parent:'mp',children:[],count:3},
+    'mps':{n:'SMS Outreach',c:'#A855F7',sec:'t',parent:'mp',children:[],count:2},
+    'str-le':{n:'Lead Engagement',c:'#3B82F6',sec:'s',parent:null,children:['str-fw','str-ff'],count:7},
+    'str-fw':{n:'Welcome',c:'#3B82F6',sec:'s',parent:'str-le',children:[],count:3},
+    'str-ff':{n:'Follow-ups',c:'#3B82F6',sec:'s',parent:'str-le',children:[],count:4},
+    'str-conv':{n:'Conversion',c:'#F97316',sec:'s',parent:null,children:[],count:4},
+    'str-comm':{n:'Communication',c:'#14B8A6',sec:'s',parent:null,children:[],count:4},
+    'ab':{n:'Brand',c:'#A855F7',sec:'a',parent:null,children:['abl','abi'],count:14},
+    'abl':{n:'Logos',c:'#A855F7',sec:'a',parent:'ab',children:[],count:2},
+    'abi':{n:'Icons',c:'#A855F7',sec:'a',parent:'ab',children:[],count:5},
+    'aph':{n:'Photography',c:'#3B82F6',sec:'a',parent:null,children:['aph-h','aph-l'],count:7},
+    'aph-h':{n:'Houses',c:'#3B82F6',sec:'a',parent:'aph',children:[],count:4},
+    'aph-l':{n:'Lifestyle',c:'#3B82F6',sec:'a',parent:'aph',children:[],count:3},
+    'adoc':{n:'Documents',c:'#22C55E',sec:'a',parent:null,children:[],count:4},
+  },
+  tpl:[
+    {id:1,title:"Welcome Email — New Lead",type:"email",desc:"Warm 3-part sequence introducing mortgage services to new purchase applicants.",status:"active",author:"Betty M.",mod:"2h ago",usage:34,folder:"lew"},
+    {id:2,title:"Day-3 Nurture",type:"email",desc:"Three-day follow-up sharing proof points and building credibility.",status:"active",author:"Mary W.",mod:"1d ago",usage:19,folder:"lew"},
+    {id:3,title:"Week-1 Check-in",type:"email",desc:"One-week touchpoint to maintain momentum and answer common questions.",status:"draft",author:"Betty M.",mod:"3d ago",usage:12,folder:"lew"},
+    {id:4,title:"First Touch Follow-up",type:"email",desc:"Timely follow-up reinforcing initial outreach and keeping the lead warm.",status:"draft",author:"Betty M.",mod:"5h ago",usage:18,folder:"lef"},
+    {id:5,title:"Lead Re-Engagement",type:"sms",desc:"Short SMS to reconnect with cold leads and spark a conversation.",status:"archived",author:"Betty M.",mod:"3d ago",usage:9,folder:"lef"},
+    {id:6,title:"30-Day Check-in SMS",type:"sms",desc:"Monthly touch to keep leads engaged without pressure.",status:"active",author:"Mary W.",mod:"2d ago",usage:14,folder:"lef"},
+    {id:7,title:"Rate Alert Newsletter",type:"email",desc:"Timely notification when interest rates drop below a threshold.",status:"active",author:"Mary W.",mod:"6h ago",usage:41,folder:"ref"},
+    {id:8,title:"Refi Offer — 30yr Fixed",type:"email",desc:"Personalized refinance offer highlighting the 30-year fixed rate advantage.",status:"active",author:"Betty M.",mod:"1d ago",usage:31,folder:"rof"},
+    {id:9,title:"Cash-Out Refi Flyer",type:"flyer",desc:"Visual one-pager showing cash-out refinance benefits and estimated savings.",status:"active",author:"Mary W.",mod:"2d ago",usage:15,folder:"rof"},
+    {id:10,title:"Retention Check-in SMS",type:"sms",desc:"Brief monthly touch to keep past clients engaged and drive referrals.",status:"active",author:"Betty M.",mod:"4h ago",usage:27,folder:"ret"},
+    {id:11,title:"Anniversary Email",type:"email",desc:"Annual touchpoint celebrating the home purchase anniversary.",status:"draft",author:"Mary W.",mod:"1w ago",usage:6,folder:"ret"},
+    {id:12,title:"Referral Request Email",type:"email",desc:"Politely ask satisfied clients to refer friends and family.",status:"active",author:"Betty M.",mod:"5d ago",usage:9,folder:"ret"},
+    {id:13,title:"Mortgage Intro Proposal",type:"proposal",desc:"Comprehensive proposal for first-time home buyers covering loan options.",status:"active",author:"Mary W.",mod:"2d ago",usage:11,folder:"mpe"},
+    {id:14,title:"Pre-Approval Checklist Flyer",type:"flyer",desc:"Visual checklist of documents needed for mortgage pre-approval.",status:"active",author:"Betty M.",mod:"3d ago",usage:19,folder:"mpe"},
+    {id:15,title:"Purchase Intro Email",type:"email",desc:"Introduction email for new mortgage purchase inquiry leads.",status:"active",author:"Mary W.",mod:"1d ago",usage:22,folder:"mpe"},
+    {id:16,title:"Quick Purchase SMS",type:"sms",desc:"Short urgency-driven text for buyers ready to make an offer.",status:"active",author:"Betty M.",mod:"12h ago",usage:22,folder:"mps"},
+    {id:17,title:"Closing Countdown SMS",type:"sms",desc:"Day-before closing reminder with key details and next steps.",status:"draft",author:"Mary W.",mod:"4d ago",usage:4,folder:"mps"},
+  ],
+  str:[
+    {id:101,title:"Welcome Message — New Lead",type:"email",desc:"Warm introduction establishing first contact and trust.",status:"active",author:"Relcu",mod:"Official",usage:312,folder:"str-fw"},
+    {id:102,title:"Day-3 Follow-up",type:"email",desc:"Three-day nurture email sharing proof points.",status:"active",author:"Relcu",mod:"Official",usage:245,folder:"str-fw"},
+    {id:103,title:"Week-1 Check-in",type:"email",desc:"One-week touchpoint to maintain momentum.",status:"active",author:"Relcu",mod:"Official",usage:198,folder:"str-fw"},
+    {id:104,title:"First Touch Follow-up",type:"email",desc:"Timely message reinforcing initial outreach.",status:"active",author:"Relcu",mod:"Official",usage:276,folder:"str-ff"},
+    {id:105,title:"30-Day Re-Engagement",type:"email",desc:"Re-engagement email for leads that have gone quiet.",status:"active",author:"Relcu",mod:"Official",usage:189,folder:"str-ff"},
+    {id:106,title:"Cold Lead Revival SMS",type:"sms",desc:"Short text designed to restart a conversation.",status:"active",author:"Relcu",mod:"Official",usage:143,folder:"str-ff"},
+    {id:107,title:"Follow-up Reminder SMS",type:"sms",desc:"Gentle nudge reminding leads of a pending next step.",status:"active",author:"Relcu",mod:"Official",usage:201,folder:"str-ff"},
+    {id:108,title:"Rate Drop Alert",type:"sms",desc:"Urgency-driven SMS notifying leads about a rate drop.",status:"active",author:"Relcu",mod:"Official",usage:211,folder:"str-conv"},
+    {id:109,title:"Limited-Time Offer Email",type:"email",desc:"Time-sensitive offer email with clear CTA and expiry.",status:"active",author:"Relcu",mod:"Official",usage:167,folder:"str-conv"},
+    {id:110,title:"Value Overview Flyer",type:"flyer",desc:"Visually engaging summary of key mortgage benefits.",status:"active",author:"Relcu",mod:"Official",usage:145,folder:"str-conv"},
+    {id:111,title:"Introduction Proposal",type:"proposal",desc:"Lightweight proposal for early-stage conversations.",status:"active",author:"Relcu",mod:"Official",usage:98,folder:"str-conv"},
+    {id:112,title:"Meeting Notification Email",type:"email",desc:"Remind clients of scheduled meetings with details.",status:"active",author:"Relcu",mod:"Official",usage:201,folder:"str-comm"},
+    {id:113,title:"Quick Check-in SMS",type:"sms",desc:"Light-touch message to maintain relationship.",status:"active",author:"Relcu",mod:"Official",usage:163,folder:"str-comm"},
+    {id:114,title:"Process Update Alert",type:"email",desc:"Keep clients informed about where their application stands.",status:"active",author:"Relcu",mod:"Official",usage:132,folder:"str-comm"},
+    {id:115,title:"Absence Notification",type:"email",desc:"Inform contacts about temporary unavailability.",status:"active",author:"Relcu",mod:"Official",usage:77,folder:"str-comm"},
+  ],
+  ast:[
+    {id:201,name:"relcu-logo-primary.svg",type:"Logo",size:"22 KB",usage:18,mod:"2d ago",folder:"abl"},
+    {id:202,name:"relcu-logo-white.svg",type:"Logo",size:"19 KB",usage:9,mod:"1w ago",folder:"abl"},
+    {id:203,name:"icon-home-filled.svg",type:"Icon",size:"4 KB",usage:32,mod:"3d ago",folder:"abi"},
+    {id:204,name:"icon-key-filled.svg",type:"Icon",size:"3 KB",usage:21,mod:"3d ago",folder:"abi"},
+    {id:205,name:"icon-chart-filled.svg",type:"Icon",size:"5 KB",usage:14,mod:"1w ago",folder:"abi"},
+    {id:206,name:"icon-handshake.svg",type:"Icon",size:"6 KB",usage:8,mod:"2w ago",folder:"abi"},
+    {id:207,name:"icon-percent.svg",type:"Icon",size:"4 KB",usage:11,mod:"1w ago",folder:"abi"},
+    {id:208,name:"hero-banner-house.jpg",type:"Photo",size:"340 KB",usage:5,mod:"2d ago",folder:"aph-h"},
+    {id:209,name:"luxury-home-exterior.jpg",type:"Photo",size:"510 KB",usage:3,mod:"1w ago",folder:"aph-h"},
+    {id:210,name:"modern-kitchen.jpg",type:"Photo",size:"420 KB",usage:2,mod:"2w ago",folder:"aph-h"},
+    {id:211,name:"cozy-living-room.jpg",type:"Photo",size:"380 KB",usage:4,mod:"1w ago",folder:"aph-h"},
+    {id:212,name:"couple-signing-docs.jpg",type:"Photo",size:"290 KB",usage:7,mod:"4d ago",folder:"aph-l"},
+    {id:213,name:"family-new-home.jpg",type:"Photo",size:"320 KB",usage:5,mod:"1w ago",folder:"aph-l"},
+    {id:214,name:"agent-consulting.jpg",type:"Photo",size:"280 KB",usage:3,mod:"2w ago",folder:"aph-l"},
+    {id:215,name:"refi-guide.pdf",type:"Document",size:"1.2 MB",usage:12,mod:"3d ago",folder:"adoc"},
+    {id:216,name:"mortgage-glossary.pdf",type:"Document",size:"840 KB",usage:8,mod:"1w ago",folder:"adoc"},
+    {id:217,name:"buyer-checklist.pdf",type:"Document",size:"320 KB",usage:15,mod:"5d ago",folder:"adoc"},
+    {id:218,name:"closing-cost-worksheet.xlsx",type:"Document",size:"65 KB",usage:6,mod:"1w ago",folder:"adoc"},
+  ],
+};
+
+/* ══════════════════════════════════════
+   STATE
+══════════════════════════════════════ */
+const V={
+  sec:'t', folder:null, filter:'all', search:'', sort:'name', sel:null,
+  pendColor:'#5957E8', pendCF:{parentId:null,editId:null},
+  pendUT:null, pendRA:null, pendDel:{id:null,type:null},
+  secCollapsed:{}, folderExp:{le:1,ref:1,mp:1,'str-le':1,ab:1,aph:1},
+};
+
+/* ══════════════════════════════════════
+   HELPERS
+══════════════════════════════════════ */
+const TYPE_IC={email:'mail',sms:'sms',flyer:'article',proposal:'draft',Photo:'image',Logo:'style',Icon:'interests',Document:'picture_as_pdf'};
+const TYPE_LBL={email:'Email',sms:'SMS',flyer:'Flyer',proposal:'Proposal',Photo:'Photo',Logo:'Logo',Icon:'Icon',Document:'Document'};
+
+function srcAll(){
+  if(V.sec==='t') return D.tpl;
+  if(V.sec==='s') return D.str;
+  return D.ast;
+}
+
+function getFolderIds(rootId){
+  var ids=[rootId];
+  var f=D.folders[rootId];
+  if(f && f.children){
+    f.children.forEach(function(cid){ getFolderIds(cid).forEach(function(id){ ids.push(id); }); });
+  }
+  return ids;
+}
+
+function filtered(){
+  var items=srcAll();
+  if(V.folder && !V.folder.startsWith('__')){
+    var validIds=getFolderIds(V.folder);
+    items=items.filter(function(i){ return validIds.indexOf(i.folder)!==-1; });
+  }
+  if(V.filter!=='all') items=items.filter(function(i){ return i.type===V.filter; });
+  if(V.search){
+    var q=V.search.toLowerCase();
+    items=items.filter(function(i){ return (i.title||i.name||'').toLowerCase().indexOf(q)!==-1 || (i.desc||'').toLowerCase().indexOf(q)!==-1; });
+  }
+  return items.slice().sort(function(a,b){
+    if(V.sort==='name') return (a.title||a.name).localeCompare(b.title||b.name);
+    if(V.sort==='name-d') return (b.title||b.name).localeCompare(a.title||a.name);
+    if(V.sort==='usage') return (b.usage||0)-(a.usage||0);
+    return 0;
+  });
+}
+
+function fdepth(id){let d=0,fid=D.folders[id]?.parent;while(fid){d++;fid=D.folders[fid]?.parent;}return d;}
+function updateFolderCount(fid,delta){if(D.folders[fid])D.folders[fid].count=Math.max(0,D.folders[fid].count+delta);}
+
+/* ══════════════════════════════════════
+   FOLDER PANEL
+══════════════════════════════════════ */
+function renderFP(){
+  const el=document.getElementById('fpScroll');
+  const allCnt=srcAll().length;
+  let h='';
+
+  // Smart folders
+  const smarts=[
+    {id:'__all', ic:'folder_open', lbl:'All items', cnt:allCnt},
+    {id:'__rec', ic:'schedule',    lbl:'Recent',    cnt:Math.min(8,allCnt)},
+    {id:'__fav', ic:'star',        lbl:'Favorites', cnt:3},
+  ];
+  h+='<div class="smart-group">';
+  smarts.forEach(function(s){
+    const isOn=(s.id==='__all' && V.folder===null) || V.folder===s.id;
+    h+='<div class="smart-item'+(isOn?' on':'')+'" onclick="selFolder(\''+s.id+'\')">';
+    h+='<div class="smart-dot"></div>';
+    h+='<span class="ms xs" style="color:var(--t3)">'+s.ic+'</span>';
+    h+='<span class="smart-name">'+s.lbl+'</span>';
+    h+='<span class="smart-cnt">'+s.cnt+'</span>';
+    h+='</div>';
+  });
+  h+='</div><div class="fp-div"></div>';
+
+  // Section folders
+  SECTIONS.forEach(function(sec){
+    const collapsed=V.secCollapsed[sec];
+    h+='<div class="fp-section-label'+(collapsed?' collapsed':'')+'" onclick="toggleSec(\''+sec+'\')">';
+    h+='<span class="ms xs">'+SEC_IC[sec]+'</span>';
+    h+='<span style="flex:1;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px">'+SEC_LABEL[sec]+'</span>';
+    h+='<span class="ms sec-chev">expand_more</span>';
+    h+='</div>';
+    if(!collapsed){
+      h+='<div class="fp-section-body">';
+      Object.entries(D.folders).forEach(function([id,f]){
+        if(f.sec===sec && !f.parent) h+=buildFNode(id,f,0);
+      });
+      h+='</div>';
+    }
+    h+='<div class="fp-div"></div>';
+  });
+
+  // Trash
+  h+='<div class="smart-group"><div class="smart-item" onclick="selFolder(\'__trash\')">';
+  h+='<div class="smart-dot"></div>';
+  h+='<span class="ms xs" style="color:var(--t3)">delete</span>';
+  h+='<span class="smart-name">Trash</span>';
+  h+='</div></div>';
+
+  el.innerHTML=h;
+}
+
+function buildFNode(id,f,depth){
+  const hasC=f.children && f.children.length>0;
+  const isOpen=V.folderExp[id];
+  const isOn=V.folder===id;
+  const pl=8+depth*14;
+  let h='<div>';
+  h+='<div class="fi'+(isOn?' on':'')+'" style="padding-left:'+pl+'px" onclick="selFolder(\''+id+'\')" oncontextmenu="fCtx(event,\''+id+'\')">';
+  h+='<div class="fi-chev'+(hasC?(isOpen?' open':''):' leaf')+'" onclick="event.stopPropagation();togFE(\''+id+'\')">';
+  h+='<span class="ms">chevron_right</span></div>';
+  h+='<div class="fi-dot" style="background:'+f.c+';flex-shrink:0;margin-right:7px"></div>';
+  h+='<span class="fi-name">'+f.n+'</span>';
+  h+='<span class="fi-cnt">'+f.count+'</span>';
+  h+='<button class="fi-more" onclick="event.stopPropagation();fCtx(event,\''+id+'\')">';
+  h+='<span class="ms">more_vert</span></button>';
+  h+='</div>';
+  if(hasC){
+    h+='<div class="fi-children'+(isOpen?' open':'')+'">';
+    if(isOpen) f.children.forEach(function(cid){if(D.folders[cid])h+=buildFNode(cid,D.folders[cid],depth+1);});
+    h+='</div>';
+  }
+  h+='</div>';
+  return h;
+}
+
+function togFE(id){V.folderExp[id]=!V.folderExp[id];renderFP();}
+function toggleSec(sec){V.secCollapsed[sec]=!V.secCollapsed[sec];renderFP();}
+
+function selFolder(id){
+  if(id && !id.startsWith('__') && D.folders[id]){
+    V.sec=D.folders[id].sec;
+    V.folder=id;
+  } else if(id==='__all'){
+    V.folder=null;
+  } else {
+    V.folder=id;
+  }
+  V.sel=null; V.filter='all';
+  closeDp(); renderFP(); renderFilterBar(); renderBC(); renderTable(); updatePrimBtn();
+}
+
+/* ══════════════════════════════════════
+   BREADCRUMB
+══════════════════════════════════════ */
+function bcRoot(){V.folder=null;V.sec='t';renderAll();}
+function bcSec(){V.folder=null;renderAll();}
+function goBC(fid){V.folder=fid;renderAll();}
+
+function renderBC(){
+  const el=document.getElementById('bc');
+  const parts=[];
+  parts.push({lbl:'Content Hub',ic:'auto_stories',fn:'bcRoot()'});
+  parts.push({lbl:SEC_LABEL[V.sec],ic:SEC_IC[V.sec],fn:'bcSec()'});
+
+  if(V.folder && !V.folder.startsWith('__') && D.folders[V.folder]){
+    let fid=V.folder;
+    const chain=[];
+    while(fid){const f=D.folders[fid];if(!f)break;chain.unshift({lbl:f.n,id:fid});fid=f.parent;}
+    chain.forEach(function(c){parts.push({lbl:c.lbl,fn:'goBC(\''+c.id+'\')'});});
+  } else if(V.folder==='__rec'){
+    parts.push({lbl:'Recent'});
+  } else if(V.folder==='__fav'){
+    parts.push({lbl:'Favorites'});
+  } else if(V.folder==='__trash'){
+    parts.push({lbl:'Trash'});
+  }
+
+  let h='';
+  parts.forEach(function(p,i){
+    const cur=i===parts.length-1;
+    if(i>0) h+='<span class="bc-sep">›</span>';
+    const click=!cur && p.fn ? ' onclick="'+p.fn+'"' : '';
+    const ic=p.ic ? '<span class="ms" style="font-size:14px">'+p.ic+'</span>' : '';
+    h+='<span class="bc-item'+(cur?' cur':'')+'"'+click+'>'+ic+p.lbl+'</span>';
+  });
+  el.innerHTML=h;
+}
+
+/* ══════════════════════════════════════
+   FILTERS
+══════════════════════════════════════ */
+const FDEF={
+  t:[{v:'all',l:'ALL'},{v:'email',ic:'mail',l:'Email',n:9},{v:'sms',ic:'sms',l:'SMS',n:18},{v:'flyer',ic:'article',l:'Flyers',n:6},{v:'proposal',ic:'draft',l:'Proposals',n:3}],
+  s:[{v:'all',l:'ALL'},{v:'email',ic:'mail',l:'Email',n:20},{v:'sms',ic:'sms',l:'SMS',n:15},{v:'flyer',ic:'article',l:'Flyers',n:12},{v:'proposal',ic:'draft',l:'Proposals',n:4}],
+  a:[{v:'all',l:'ALL'},{v:'Photo',ic:'image',l:'Photos',n:7},{v:'Logo',ic:'style',l:'Logos',n:2},{v:'Document',ic:'picture_as_pdf',l:'Documents',n:4},{v:'Icon',ic:'interests',l:'Icons',n:5}],
+};
+
+function renderFilterBar(){
+  const el=document.getElementById('filterBar');
+  let h='';
+  (FDEF[V.sec]||[]).forEach(function(f){
+    const on=V.filter===f.v?' on':'';
+    const icH=f.ic ? '<span class="ms chip-ic">'+f.ic+'</span>' : '';
+    const cntH=f.n ? '<span class="chip-n">'+f.n+'</span>' : '';
+    h+='<button class="chip'+on+'" onclick="setFilter(\''+f.v+'\')">'+icH+'<span>'+f.l+'</span>'+cntH+'</button>';
+  });
+  el.innerHTML=h;
+}
+
+function setFilter(v){V.filter=v;V.sel=null;closeDp();renderFilterBar();renderTable();}
+
+/* ══════════════════════════════════════
+   PRIMARY BUTTON
+══════════════════════════════════════ */
+function updatePrimBtn(){
+  const cfg={t:['add','New Template'],s:['bookmark_add','Use Selected'],a:['upload','Upload Asset']};
+  const arr=cfg[V.sec]||cfg.t;
+  document.getElementById('primIc').textContent=arr[0];
+  document.getElementById('primLbl').textContent=arr[1];
+}
+function primAction(){
+  const msgs={t:'New Template editor would open here',s:'Select a template from the list first',a:'File picker would open here'};
+  toast(msgs[V.sec]||msgs.t,'nfo');
+}
+
+/* ══════════════════════════════════════
+   TABLE
+══════════════════════════════════════ */
+function renderTable(){
+  const el=document.getElementById('ta');
+  const items=filtered();
+  document.getElementById('cntLbl').textContent=items.length+' item'+(items.length!==1?'s':'');
+
+  if(!items.length){
+    const ic=V.sec==='a'?'folder_open':'description';
+    const msg=V.search?'Try adjusting your search or filters.':'This folder is empty. Add your first item to get started.';
+    el.innerHTML='<div class="empty"><div class="empty-ic"><span class="ms lg">'+ic+'</span></div><div class="empty-t">No items found</div><div class="empty-s">'+msg+'</div></div>';
+    return;
+  }
+
+  const isA=V.sec==='a', isS=V.sec==='s';
+  let h='<table class="dt"><thead><tr>';
+  h+='<th style="min-width:230px">Name</th><th>Type</th>';
+  h+='<th>'+(isA?'Size':'Status')+'</th>';
+  h+='<th>'+(isA?'Modified':'Author')+'</th>';
+  h+='<th>Usage</th><th style="min-width:100px">Actions</th>';
+  h+='</tr></thead><tbody>';
+
+  items.forEach(function(item){
+    const id=item.id;
+    const sel=V.sel===id?' sel':'';
+    const ic=TYPE_IC[item.type]||'description';
+    const nm=item.title||item.name;
+    const sub=item.desc||(item.size+(item.mod?' · '+item.mod:''));
+
+    h+='<tr class="'+sel+'" onclick="selRow('+id+')" oncontextmenu="rowCtx(event,'+id+')">';
+    h+='<td><div class="cn">';
+    h+='<div class="cth"><span class="ms">'+ic+'</span></div>';
+    h+='<div><div class="cn-t">'+nm+'</div><div class="cn-s">'+sub+'</div></div>';
+    h+='</div></td>';
+    h+='<td><span class="tt"><span class="ms">'+ic+'</span>'+(TYPE_LBL[item.type]||item.type)+'</span></td>';
+
+    if(isA){
+      h+='<td><span class="cmeta mono">'+item.size+'</span></td>';
+    } else {
+      h+='<td><span class="sp sp-'+item.status+'">'+item.status+'</span></td>';
+    }
+    h+='<td><span class="cmeta dim">'+(isA?item.mod:item.author)+'</span></td>';
+    h+='<td><span class="cmeta">'+item.usage+'×</span></td>';
+    h+='<td><div class="ra">';
+
+    if(isS){
+      h+='<button class="aib" title="Use template" onclick="event.stopPropagation();openUT('+id+')"><span class="ms">bookmark_add</span></button>';
+    } else if(isA){
+      h+='<button class="aib" title="Replace file" onclick="event.stopPropagation();openRA('+id+')"><span class="ms">sync</span></button>';
+    } else {
+      h+='<button class="aib" title="Edit" onclick="event.stopPropagation();editItem('+id+')"><span class="ms">edit</span></button>';
+    }
+    h+='<button class="aib" title="Duplicate" onclick="event.stopPropagation();dupItem('+id+')"><span class="ms">content_copy</span></button>';
+    h+='<button class="aib" title="More" onclick="event.stopPropagation();rowCtx(event,'+id+')"><span class="ms">more_vert</span></button>';
+    h+='</div></td></tr>';
+  });
+
+  h+='</tbody></table>';
+  el.innerHTML=h;
+}
+
+function editItem(id){toast('Opening template editor…','nfo');}
+
+/* ══════════════════════════════════════
+   DETAIL PANEL
+══════════════════════════════════════ */
+function selRow(id){
+  if(V.sel===id){V.sel=null;closeDp();renderTable();return;}
+  V.sel=id; renderTable(); renderDP(id);
+  document.getElementById('dp').classList.add('open');
+}
+
+function closeDp(){
+  document.getElementById('dp').classList.remove('open');
+  V.sel=null;
+}
+
+function renderDP(id){
+  const isA=V.sec==='a', isS=V.sec==='s';
+  const arr=isA?D.ast:isS?D.str:D.tpl;
+  const item=arr.find(function(i){return i.id===id;});
+  if(!item) return;
+  const ic=TYPE_IC[item.type]||'description';
+  const nm=item.title||item.name;
+  const folderName=D.folders[item.folder]?D.folders[item.folder].n:'—';
+  const dp=document.getElementById('dp');
+
+  let body='';
+  // Preview
+  body+='<div class="dp-preview">';
+  body+='<span class="ms" style="font-size:60px;color:var(--brand);opacity:.8">'+ic+'</span>';
+  if(isA) body+='<div class="dp-preview-badge">'+item.size+'</div>';
+  else if(isS) body+='<div class="dp-preview-badge">Used '+item.usage+'×</div>';
+  else body+='<div class="dp-preview-badge">'+item.status+'</div>';
+  body+='</div>';
+  body+='<div class="dp-scroll">';
+
+  if(isA){
+    body+='<div class="dp-sec"><div class="dp-sec-t">File Details</div>';
+    body+='<div class="dp-f"><div class="dp-lbl">File Name</div><div class="dp-val mono">'+item.name+'</div></div>';
+    body+='<div class="dp-stats">';
+    body+='<div class="dp-stat"><div class="dp-stat-n">'+item.usage+'</div><div class="dp-stat-l">Times used</div></div>';
+    body+='<div class="dp-stat"><div class="dp-stat-n">'+item.size+'</div><div class="dp-stat-l">File size</div></div>';
+    body+='</div></div>';
+    body+='<div class="dp-sec"><div class="dp-sec-t">Metadata</div>';
+    body+='<div class="dp-f"><div class="dp-lbl">Type</div><div class="dp-val"><span class="tt"><span class="ms sm">'+ic+'</span>'+item.type+'</span></div></div>';
+    body+='<div class="dp-f"><div class="dp-lbl">Folder</div><div class="dp-val">'+folderName+'</div></div>';
+    body+='<div class="dp-f"><div class="dp-lbl">Modified</div><div class="dp-val">'+item.mod+'</div></div>';
+    body+='</div>';
+  } else {
+    body+='<div class="dp-sec"><div class="dp-sec-t">Template Info</div>';
+    body+='<div class="dp-f"><div class="dp-lbl">Title</div>';
+    if(isS){
+      body+='<div class="dp-val">'+nm+'</div>';
+    } else {
+      body+='<div class="dp-val ed" contenteditable="true" spellcheck="false" onblur="saveFld('+id+',\'title\',this)">'+nm+'</div>';
+    }
+    body+='</div>';
+    body+='<div class="dp-f"><div class="dp-lbl">Description</div>';
+    if(isS){
+      body+='<div class="dp-val">'+item.desc+'</div>';
+    } else {
+      body+='<div class="dp-val ed" contenteditable="true" spellcheck="false" onblur="saveFld('+id+',\'desc\',this)">'+item.desc+'</div>';
+    }
+    body+='</div></div>';
+    body+='<div class="dp-sec"><div class="dp-sec-t">Performance</div>';
+    body+='<div class="dp-stats">';
+    body+='<div class="dp-stat"><div class="dp-stat-n">'+item.usage+'</div><div class="dp-stat-l">Times used</div></div>';
+    body+='<div class="dp-stat"><div class="dp-stat-n">'+(item.status==='active'?'↑':'—')+'</div><div class="dp-stat-l">Status</div></div>';
+    body+='</div></div>';
+    body+='<div class="dp-sec"><div class="dp-sec-t">Details</div>';
+    body+='<div class="dp-f"><div class="dp-lbl">Type</div><div class="dp-val"><span class="tt"><span class="ms sm">'+ic+'</span>'+(TYPE_LBL[item.type]||item.type)+'</span></div></div>';
+    body+='<div class="dp-f"><div class="dp-lbl">Status</div><div class="dp-val"><span class="sp sp-'+item.status+'">'+item.status+'</span></div></div>';
+    body+='<div class="dp-f"><div class="dp-lbl">Folder</div><div class="dp-val">'+folderName+'</div></div>';
+    if(!isS){
+      body+='<div class="dp-f"><div class="dp-lbl">Created by</div><div class="dp-val">'+item.author+'</div></div>';
+      body+='<div class="dp-f"><div class="dp-lbl">Modified</div><div class="dp-val">'+item.mod+'</div></div>';
+    } else {
+      body+='<div class="dp-f"><div class="dp-lbl">Author</div><div class="dp-val">'+item.author+'</div></div>';
+    }
+    body+='</div>';
+  }
+  body+='</div>'; // dp-scroll
+
+  // Footer
+  let foot='';
+  if(isS){
+    foot+='<button class="btn-s" onclick="closeDp();renderTable()"><span class="ms">close</span>Close</button>';
+    foot+='<button class="btn-p" style="flex:1;justify-content:center" onclick="openUT('+id+')"><span class="ms">bookmark_add</span>Use This</button>';
+  } else if(isA){
+    foot+='<button class="btn-s" onclick="dupItem('+id+')"><span class="ms">content_copy</span>Duplicate</button>';
+    foot+='<button class="btn-p" style="flex:1;justify-content:center" onclick="openRA('+id+')"><span class="ms">sync</span>Replace</button>';
+  } else {
+    foot+='<button class="btn-d" title="Delete" onclick="confirmDelPrompt('+id+',\'tpl\')"><span class="ms">delete</span></button>';
+    foot+='<button class="btn-s" onclick="dupItem('+id+')"><span class="ms">content_copy</span>Duplicate</button>';
+    foot+='<button class="btn-p" style="flex:1;justify-content:center" onclick="editItem('+id+')"><span class="ms">edit</span>Edit</button>';
+  }
+
+  dp.innerHTML=
+    '<div class="dp-head"><span class="dp-name">'+nm+'</span>'+
+    '<button class="ib" onclick="closeDp();renderTable()"><span class="ms">close</span></button></div>'+
+    '<div style="flex:1;overflow:hidden;display:flex;flex-direction:column">'+body+'</div>'+
+    '<div class="dp-foot">'+foot+'</div>';
+}
+
+function saveFld(id,field,el){
+  const item=D.tpl.find(function(i){return i.id===id;});
+  if(!item) return;
+  const v=el.textContent.trim();
+  if(!v){el.textContent=item[field];return;}
+  item[field]=v;
+  renderTable();
+  const ttl=document.querySelector('.dp-name');
+  if(ttl && field==='title') ttl.textContent=v;
+  toast('Saved','ok');
+}
+
+/* ══════════════════════════════════════
+   ITEM ACTIONS
+══════════════════════════════════════ */
+function dupItem(id){
+  const s=srcAll();
+  const item=s.find(function(i){return i.id===id;});
+  if(!item) return;
+  const c=Object.assign({},item,{id:Date.now()});
+  if(c.title) c.title+=' (Copy)';
+  if(c.name) c.name=c.name.replace(/(\.[^.]+)$/,' (Copy)$1');
+  s.push(c);
+  updateFolderCount(item.folder,1);
+  renderTable(); renderFP();
+  toast('Duplicated "'+( item.title||item.name)+'"','ok');
+}
+
+function confirmDelPrompt(id,type){
+  const arr=type==='tpl'?D.tpl:type==='ast'?D.ast:D.str;
+  const item=arr.find(function(i){return i.id===id;});
+  if(!item) return;
+  V.pendDel={id:id,type:type};
+  document.getElementById('del-s').textContent='"'+(item.title||item.name)+'" will be moved to Trash.';
+  openModal('del');
+}
+
+function confirmDel(){
+  const id=V.pendDel.id, type=V.pendDel.type;
+  const arr=type==='tpl'?D.tpl:type==='ast'?D.ast:D.str;
+  const idx=arr.findIndex(function(i){return i.id===id;});
+  if(idx===-1){closeModal('del');return;}
+  const nm=arr[idx].title||arr[idx].name;
+  const folder=arr[idx].folder;
+  arr.splice(idx,1);
+  updateFolderCount(folder,-1);
+  closeDp(); renderTable(); renderFP();
+  closeModal('del');
+  toast('"'+nm+'" moved to trash','nfo');
+}
+
+function openUT(id){
+  V.pendUT=id;
+  const df=document.getElementById('utFolder');
+  let opts='';
+  Object.entries(D.folders).forEach(function(entry){
+    if(entry[1].sec==='t'){
+      const pad=new Array(fdepth(entry[0])+1).join('  ');
+      opts+='<option value="'+entry[0]+'">'+pad+entry[1].n+'</option>';
+    }
+  });
+  df.innerHTML=opts;
+  openModal('ut');
+}
+
+function confirmUT(){
+  const item=D.str.find(function(i){return i.id===V.pendUT;});
+  if(!item) return;
+  const dest=document.getElementById('utFolder').value;
+  const copy=Object.assign({},item,{id:Date.now(),author:'Mary W.',mod:'just now',status:'draft',folder:dest});
+  D.tpl.push(copy);
+  updateFolderCount(dest,1);
+  closeModal('ut'); closeDp(); renderFP();
+  toast('"'+item.title+'" added to My Templates','ok');
+}
+
+function openRA(id){
+  V.pendRA=id;
+  const item=D.ast.find(function(i){return i.id===id;});
+  if(item) document.getElementById('raT').textContent='Replace "'+item.name+'"';
+  openModal('ra');
+}
+
+function confirmRA(){
+  const item=D.ast.find(function(i){return i.id===V.pendRA;});
+  if(!item) return;
+  item.mod='just now';
+  closeModal('ra');
+  if(V.sel===V.pendRA) renderDP(V.pendRA);
+  renderTable();
+  toast('"'+item.name+'" replaced','ok');
+}
+
+/* ══════════════════════════════════════
+   FOLDER ACTIONS
+══════════════════════════════════════ */
+function openModal(id,parentId,editId){
+  if(id==='cf'){
+    V.pendCF={parentId:parentId||null,editId:editId||null};
+    const isEdit=!!editId;
+    const isSubfolder=!!parentId;
+    document.getElementById('cf-title').textContent=isEdit?'Rename folder':isSubfolder?'Create subfolder':'Create folder';
+    const parentName=isSubfolder && D.folders[parentId] ? D.folders[parentId].n : '';
+    document.getElementById('cf-sub').textContent=isEdit?'Update the folder name or color.':isSubfolder?'Add a subfolder inside "'+parentName+'".':'Organize your content with folders.';
+    document.getElementById('cf-btn-lbl').textContent=isEdit?'Rename':'Create folder';
+    document.getElementById('cf-sync-wrap').style.display=(isEdit||isSubfolder)?'none':'block';
+    document.getElementById('cfn').value=isEdit ? D.folders[editId].n : '';
+    if(isEdit){
+      V.pendColor=D.folders[editId].c;
+      document.querySelectorAll('.csw').forEach(function(s){s.classList.toggle('picked',s.dataset.c===D.folders[editId].c);});
+    }
+  }
+  document.getElementById('m-'+id).classList.add('show');
+  setTimeout(function(){const inp=document.querySelector('#m-'+id+' .fi-inp');if(inp)inp.focus();},80);
+}
+
+function submitCF(){
+  const nm=document.getElementById('cfn').value.trim();
+  if(!nm){document.getElementById('cfn').focus();return;}
+  const parentId=V.pendCF.parentId;
+  const editId=V.pendCF.editId;
+  if(editId){
+    D.folders[editId].n=nm;
+    D.folders[editId].c=V.pendColor;
+    closeModal('cf'); renderFP(); renderBC();
+    toast('Renamed to "'+nm+'"','ok');
+    return;
+  }
+  const id='f'+Date.now();
+  const sec=parentId ? D.folders[parentId].sec : V.sec;
+  D.folders[id]={n:nm,c:V.pendColor,sec:sec,parent:parentId||null,children:[],count:0};
+  if(parentId){
+    if(!D.folders[parentId].children) D.folders[parentId].children=[];
+    D.folders[parentId].children.push(id);
+    V.folderExp[parentId]=true;
+  }
+  closeModal('cf'); renderFP();
+  toast('"'+nm+'" created','ok');
+}
+
+function fCtx(e,id){
+  const f=D.folders[id];
+  if(!f) return;
+  showCtx(e,[
+    {ic:'drive_file_rename_outline',lbl:'Rename',fn:function(){openModal('cf',null,id);}},
+    {ic:'create_new_folder',lbl:'Add subfolder',fn:function(){openModal('cf',id,null);}},
+    {ic:'content_copy',lbl:'Duplicate',fn:function(){
+      const nid='f'+Date.now();
+      D.folders[nid]=Object.assign({},D.folders[id],{n:D.folders[id].n+' (Copy)',children:[]});
+      if(D.folders[id].parent) D.folders[D.folders[id].parent].children.push(nid);
+      renderFP(); toast('Duplicated "'+f.n+'"','ok');
+    }},
+    {div:true},
+    {ic:'delete',lbl:'Delete folder',dng:true,fn:function(){
+      if(f.parent && D.folders[f.parent]){
+        D.folders[f.parent].children=D.folders[f.parent].children.filter(function(c){return c!==id;});
+      }
+      delete D.folders[id];
+      if(V.folder===id) V.folder=null;
+      renderFP(); renderTable();
+      toast('"'+f.n+'" deleted','nfo');
+    }},
+  ]);
+}
+
+function rowCtx(e,id){
+  const isA=V.sec==='a', isS=V.sec==='s';
+  const item=srcAll().find(function(i){return i.id===id;});
+  if(!item) return;
+  const its=[];
+  if(isS){
+    its.push({ic:'bookmark_add',lbl:'Use this template',fn:function(){openUT(id);}});
+  } else if(isA){
+    its.push({ic:'sync',lbl:'Replace file',fn:function(){openRA(id);}});
+  } else {
+    its.push({ic:'edit',lbl:'Edit',fn:function(){editItem(id);}});
+  }
+  its.push({ic:'content_copy',lbl:'Duplicate',fn:function(){dupItem(id);}});
+  its.push({ic:'drive_file_move',lbl:'Move to folder',fn:function(){toast('Move to folder — coming soon','nfo');}});
+  if(!isS){
+    its.push({div:true});
+    its.push({ic:'delete',lbl:'Delete',dng:true,fn:function(){confirmDelPrompt(id,isA?'ast':'tpl');}});
+  }
+  showCtx(e,its);
+}
+
+/* ══════════════════════════════════════
+   SEARCH
+══════════════════════════════════════ */
+function onSearch(inp){
+  V.search=inp.value;
+  document.getElementById('srchClr').classList.toggle('vis',!!inp.value);
+  renderTable();
+}
+function clrSearch(){
+  V.search='';
+  document.getElementById('srchInp').value='';
+  document.getElementById('srchClr').classList.remove('vis');
+  renderTable();
+}
+
+/* ══════════════════════════════════════
+   MODALS
+══════════════════════════════════════ */
+function closeModal(id){document.getElementById('m-'+id).classList.remove('show');}
+function oClick(e,id){if(e.target===e.currentTarget) closeModal(id);}
+function pickC(el){
+  document.querySelectorAll('.csw').forEach(function(s){s.classList.remove('picked');});
+  el.classList.add('picked');
+  V.pendColor=el.dataset.c;
+}
+
+/* ══════════════════════════════════════
+   CONTEXT MENU
+══════════════════════════════════════ */
+var _ctxItems=[];
+var _ctxKill=null;
+function showCtx(e,items){
+  e.preventDefault();
+  e.stopPropagation();
+  _ctxItems=items;
+  const m=document.getElementById('ctx');
+  let h='';
+  items.forEach(function(it,i){
+    if(it.div){h+='<div class="ctx-div"></div>';return;}
+    h+='<button class="ctx-it'+(it.dng?' dng':'')+'" onclick="doCtx('+i+')"><span class="ms">'+it.ic+'</span>'+it.lbl+'</button>';
+  });
+  m.innerHTML=h;
+  // Position smartly
+  const vw=window.innerWidth, vh=window.innerHeight;
+  const mw=190, mh=items.length*36;
+  const x=e.clientX+mw>vw ? e.clientX-mw : e.clientX;
+  const y=e.clientY+mh>vh ? e.clientY-mh : e.clientY;
+  m.style.left=x+'px'; m.style.top=y+'px';
+  m.classList.add('show');
+  // Kill on next outside click
+  if(_ctxKill) { document.removeEventListener('mousedown',_ctxKill); }
+  _ctxKill=function(ev){
+    if(!m.contains(ev.target)){
+      m.classList.remove('show');
+      document.removeEventListener('mousedown',_ctxKill);
+      _ctxKill=null;
+    }
+  };
+  setTimeout(function(){document.addEventListener('mousedown',_ctxKill);},0);
+}
+function doCtx(i){
+  const m=document.getElementById('ctx');
+  m.classList.remove('show');
+  if(_ctxKill){ document.removeEventListener('mousedown',_ctxKill); _ctxKill=null; }
+  if(_ctxItems[i] && _ctxItems[i].fn) _ctxItems[i].fn();
+}
+
+/* ══════════════════════════════════════
+   TOAST
+══════════════════════════════════════ */
+function toast(msg,type){
+  type=type||'nfo';
+  const icMap={ok:'check_circle',err:'error',nfo:'info'};
+  const el=document.createElement('div');
+  el.className='toast '+type;
+  el.innerHTML='<div class="toast-ic"><span class="ms">'+icMap[type]+'</span></div><span>'+msg+'</span>';
+  document.getElementById('tss').appendChild(el);
+  setTimeout(function(){
+    el.classList.add('out');
+    setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},220);
+  },3200);
+}
+
+/* ══════════════════════════════════════
+   KEYBOARD
+══════════════════════════════════════ */
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    if(document.querySelector('.overlay.show')){
+      document.querySelectorAll('.overlay.show').forEach(function(m){m.classList.remove('show');});
+      return;
+    }
+    if(document.getElementById('dp').classList.contains('open')){
+      closeDp(); renderTable();
+    }
+  }
+  if((e.metaKey||e.ctrlKey) && e.key==='f'){
+    e.preventDefault();
+    document.getElementById('srchInp').focus();
+  }
+});
+
+/* ══════════════════════════════════════
+   INIT
+══════════════════════════════════════ */
+function renderAll(){
+  renderFP(); renderBC(); renderFilterBar(); renderTable(); updatePrimBtn();
+}
+renderAll();
+</script>
+</body>
+</html>
